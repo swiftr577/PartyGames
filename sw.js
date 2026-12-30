@@ -1,5 +1,5 @@
 // Offline play. Tries the network briefly so updates arrive, then falls back to the saved copy.
-const C='pier-pressure-v1',F=['./','index.html','icon.png','manifest.webmanifest'];
+const C='pier-pressure-v3',F=['./','index.html','icon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pier-pressure-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{
